@@ -120,7 +120,7 @@ export const guidesE: Guide[] = [
   {
     slug: "employer-social-insurance-cost",
     title: "직원 한 명 뽑으면 회사 부담은 얼마? 4대보험 사업주 부담분과 1년 인건비 계산",
-    description: "월급 말고 회사가 더 내는 4대보험 사업주 부담분과 퇴직금 적립까지 더한 1년 인건비를 월급별로 계산했습니다. 두루누리 지원 조건도 함께 정리했습니다.",
+    description: `월급 ${man(headPay)} 직원을 뽑으면 회사는 4대보험으로 한 달 약 ${won(head.r.employerTotal)}을 더 내고, 퇴직금까지 더한 1년 인건비는 연봉 ${man(headPay * 12)}이 아니라 약 ${man(head.total)}입니다(150명 미만, 사무직 위주 업종). 월급별 인건비와 두루누리 지원 조건을 정리했습니다.`,
     date: "2026-11-30",
     tool: "social-insurance",
     sections: [

@@ -573,7 +573,14 @@ const holidaySources: Source[] = [
 
 export const guidePagesA: Record<string, GuideExtra> = {
   "salary-vs-take-home": { updated: UPDATED, mode: "replace", sections: salarySections, sources: salarySources },
-  "2026-social-insurance-rates": { updated: UPDATED, mode: "replace", sections: insuranceSections, sources: insuranceSources },
+  "2026-social-insurance-rates": {
+    updated: UPDATED,
+    mode: "replace",
+    // 검색 결과와 글 첫머리에 보이는 문장이라 답(공제액)을 먼저 씁니다.
+    description: `${RATES.year}년 월급 ${man(ex300)}(비과세 없음)이면 4대보험으로 약 ${won(ins300.total)}이 빠집니다. 근로자 요율은 국민연금 ${p(RATES.pension.rate)}, 건강보험 ${p(RATES.health.rate, 3)}, 고용보험 ${p(RATES.employment.rate, 1)}이고 장기요양보험은 건강보험료의 ${p(RATES.longTermCare.rateOfHealth)}입니다.`,
+    sections: insuranceSections,
+    sources: insuranceSources,
+  },
   "2026-minimum-wage": { updated: UPDATED, mode: "append", sections: minimumWageSections, sources: minimumWageSources },
   "weekly-holiday-pay-guide": { updated: UPDATED, mode: "append", sections: holidaySections, sources: holidaySources },
 };
