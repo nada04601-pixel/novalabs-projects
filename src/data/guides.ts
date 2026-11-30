@@ -21,7 +21,6 @@ const man = (v: number) => `${n(Math.round(v / 10_000))}만 원`;
 const monthly209 = RATES.minimumWage * 209;
 const net = (annual: number) =>
   calcNetSalary({ annualSalary: annual, monthlyNonTaxable: RATES.incomeTax.mealTaxFreeLimit, dependents: 1, children: 0 });
-
 const allGuides: Guide[] = [
   {
     slug: "2026-social-insurance-rates",
@@ -84,7 +83,7 @@ const allGuides: Guide[] = [
   {
     slug: "salary-vs-take-home",
     title: "연봉과 실수령액이 다른 이유, 협상 전에 확인할 것",
-    description: "연봉 계약서의 금액과 통장에 들어오는 월급이 다른 이유와, 연봉 협상 전에 실수령액 기준으로 비교하는 방법을 설명합니다.",
+    description: `연봉 4,000만 원의 월 실수령액은 약 ${man(net(40_000_000).monthlyNet)}으로, 12로 나눈 ${man(40_000_000 / 12)}보다 적습니다(본인 1명, 식대 비과세 월 ${man(RATES.incomeTax.mealTaxFreeLimit)}). 빠지는 돈의 구조와 퇴직금 포함 연봉, 협상 전에 확인할 것을 정리했습니다.`,
     date: "2026-10-06",
     tool: "net-salary",
     sections: [
@@ -139,7 +138,7 @@ const allGuides: Guide[] = [
   {
     slug: "severance-pay-guide",
     title: "퇴직금 받는 조건과 계산법 총정리",
-    description: "퇴직금을 받을 수 있는 조건, 평균임금 계산 방법, 지급 기한과 자주 하는 실수를 예시와 함께 정리했습니다.",
+    description: "같은 곳에서 1년 이상, 주 15시간 이상 일했다면 아르바이트·계약직도 퇴직금을 받습니다. 금액은 1일 평균임금 × 30 × 재직일수 ÷ 365이고, 퇴직일로부터 14일 안에 받아야 합니다. 평균임금 구하는 법과 계산 예시, 자주 하는 실수를 정리했습니다.",
     date: "2026-10-06",
     tool: "severance-pay",
     sections: [
@@ -191,7 +190,7 @@ const allGuides: Guide[] = [
   {
     slug: "loan-repayment-methods",
     title: "원리금균등 vs 원금균등 vs 만기일시, 어떤 상환 방식이 유리할까",
-    description: "대출 상환 방식 세 가지의 차이와 총 이자, 월 부담을 예시로 비교하고 상황별로 어떤 방식이 맞는지 정리했습니다.",
+    description: "1억 원을 연 4.5%로 5년 빌리면 총 이자는 원금균등 약 1,144만 원, 원리금균등 약 1,186만 원, 만기일시 2,250만 원입니다. 세 방식의 월 부담 차이와 상황별로 맞는 방식을 정리했습니다.",
     date: "2026-10-06",
     tool: "loan-interest",
     sections: [
@@ -244,7 +243,7 @@ const allGuides: Guide[] = [
   {
     slug: "installment-savings-interest",
     title: "적금 이자가 생각보다 적은 이유",
-    description: "연 5% 적금에 가입했는데 이자가 5%보다 훨씬 적게 나오는 이유와 예금과 적금의 실제 수익 차이를 설명합니다.",
+    description: "월 50만 원씩 1년, 연 5% 적금의 세전 이자는 162,500원으로 원금 600만 원의 약 2.7%입니다. 첫 달 넣은 돈만 12개월 이자가 붙기 때문입니다. 같은 돈을 예금에 넣었을 때와 비교하고 특판 적금을 따져 보는 법을 정리했습니다.",
     date: "2026-10-06",
     tool: "savings-interest",
     sections: [
@@ -345,7 +344,7 @@ const allGuides: Guide[] = [
   {
     slug: "weekly-holiday-pay-guide",
     title: "주휴수당 조건과 계산법, 아르바이트도 받을 수 있을까",
-    description: "주휴수당을 받기 위한 조건, 근무 시간별 계산 예시, 자주 묻는 상황을 정리했습니다.",
+    description: `주 15시간 이상 일하고 정한 날을 모두 출근하면 아르바이트도 주휴수당을 받습니다. ${RATES.year}년 최저시급이면 주 40시간 근무는 한 주 ${n(RATES.minimumWage * 8)}원, 주 20시간 근무는 ${n(RATES.minimumWage * 4)}원입니다. 근무 시간별 계산과 자주 묻는 상황을 정리했습니다.`,
     date: "2026-10-06",
     tool: "weekly-holiday-pay",
     sections: [
@@ -396,7 +395,7 @@ const allGuides: Guide[] = [
   {
     slug: "2026-minimum-wage",
     title: `${RATES.year}년 최저임금 ${n(RATES.minimumWage)}원, 월급으로 환산하면`,
-    description: `${RATES.year}년 최저시급 ${n(RATES.minimumWage)}원을 주 40시간 기준 월급, 주 20시간·15시간 기준 월급으로 환산했습니다.`,
+    description: `${RATES.year}년 최저시급 ${n(RATES.minimumWage)}원을 주 40시간(주휴 포함 월 209시간) 월급으로 바꾸면 ${n(monthly209)}원입니다. 주 20시간·15시간 근무의 최저 월급과 내 월급이 최저임금 이상인지 확인하는 법을 정리했습니다.`,
     date: "2026-10-06",
     tool: "weekly-holiday-pay",
     sections: [
@@ -446,7 +445,7 @@ const allGuides: Guide[] = [
   {
     slug: "brokerage-fee-guide",
     title: "부동산 중개보수(복비) 계산법과 아끼는 방법",
-    description: "매매·전세·월세 중개보수 상한요율, 월세 거래금액 환산법, 부가세와 협의 요령을 정리했습니다.",
+    description: "중개보수는 상한만 정해져 있어 협의할 수 있습니다. 매매 5억 원은 최대 200만 원(0.4%), 전세 3억 원은 최대 90만 원(0.3%)이고, 월세는 보증금 + 월세 × 100으로 환산해 계산합니다. 구간별 상한요율과 부가세, 아끼는 방법을 정리했습니다.",
     date: "2026-10-06",
     tool: "brokerage-fee",
     sections: [
@@ -545,7 +544,7 @@ const allGuides: Guide[] = [
   {
     slug: "annual-leave-guide",
     title: "연차휴가 며칠 생길까: 발생 기준과 연차수당 계산법",
-    description: "입사 첫해와 근속연수별 연차휴가 일수, 1년 계약직의 연차, 쓰지 못한 연차를 수당으로 받는 방법을 정리했습니다.",
+    description: "입사 첫해에는 한 달 개근마다 1일씩 최대 11일, 1년 동안 80% 이상 출근하면 15일이 생기고 그 뒤 2년마다 1일씩 늘어 최대 25일입니다. 1년 계약직의 연차와 쓰지 못한 연차를 수당으로 받는 계산법을 정리했습니다.",
     date: "2026-10-08",
     tool: "annual-leave",
     sections: [
@@ -960,7 +959,7 @@ const allGuides: Guide[] = [
   {
     slug: "unemployment-benefit-basics",
     title: "실업급여 받는 조건과 신청 순서",
-    description: "실업급여(구직급여)를 받기 위한 가입 기간과 이직 사유, 하루 지급액 계산 방식, 신청 절차와 주의할 점을 정리했습니다.",
+    description: `퇴사 전 18개월 동안 고용보험 가입 180일 이상이고 권고사직·계약 만료처럼 원치 않게 그만뒀다면 받습니다. 하루 퇴직 전 평균임금의 60%를 120~270일 받고, ${RATES.year}년 하한은 하루 8시간 근무자 ${n(Math.round(RATES.minimumWage * 0.8 * 8))}원입니다. 신청 순서와 주의할 점을 정리했습니다.`,
     date: "2026-10-24",
     tool: "unemployment-benefit",
     sections: [

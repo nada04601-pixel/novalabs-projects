@@ -8,6 +8,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import ShareButtons from "@/components/ShareButtons";
 import AuthorBox from "@/components/AuthorBox";
 import { ContentSections, SourceList } from "@/components/ContentSections";
+import { relatedGuides } from "@/lib/relatedGuides";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -32,7 +33,7 @@ export default async function GuidePage({ params }: Props) {
   const tool = guide.tool ? getTool(guide.tool) : undefined;
   // 모임 정산은 /tools 아래가 아닌 /moim에 있습니다.
   const toolLink = guide.tool === "moim" ? { href: "/moim", title: "모임 정산 계산기" } : tool && { href: `/tools/${tool.slug}`, title: tool.title };
-  const others = guides.filter((g) => g.slug !== guide.slug && g.tool === guide.tool).slice(0, 3);
+  const others = relatedGuides(guide, guides);
 
   return (
     <article className="w page">

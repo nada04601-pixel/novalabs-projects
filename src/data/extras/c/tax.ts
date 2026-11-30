@@ -60,8 +60,7 @@ const LIMIT_RATES = [0.025, 0.03, 0.035, 0.04, 0.05];
 export const interestTaxGuide: GuideExtra = {
   updated: "2026-11-23",
   mode: "replace",
-  description:
-    "예금·적금 이자에 붙는 이자소득세 15.4%의 구조, 2026년부터 바뀐 비과세종합저축과 조합 예탁금 조건, 과세 방식별 세후 이자, 금융소득종합과세 기준을 계산 예시와 함께 정리했습니다.",
+  description: `예금·적금 이자에서는 소득세와 지방소득세를 합친 ${pc(TAX_NORMAL, 1)}가 미리 빠져, 세전 이자 ${won(EX_INT)}이면 ${won(EX_INT - exTax)}을 받습니다. 연 4% 예금의 세후 금리는 약 ${pc(0.04 * (1 - TAX_NORMAL), 2)}입니다. 2026년부터 바뀐 비과세종합저축·조합 예탁금 조건과 금융소득종합과세 기준을 정리했습니다.`,
   sections: [
     {
       heading: "15.4%는 어떻게 나오나요",
