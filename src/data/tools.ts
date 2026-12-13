@@ -1,4 +1,5 @@
 import { RATES } from "@/data/rates/2026";
+import { RATES_2027 as R27 } from "@/data/rates/2027";
 import { calcSocialInsurance } from "@/lib/calculators/socialInsurance";
 import { calcCarTax } from "@/lib/calculators/carTax";
 import { calcElectricity, FUEL_PRICE_2026Q4 } from "@/lib/calculators/electricity";
@@ -41,13 +42,13 @@ export const tools: Tool[] = [
     category: "급여·근로",
     title: "연봉 실수령액 계산기",
     short: "세전 연봉에서 4대보험과 세금을 뺀 월 실수령액을 계산합니다.",
-    metaDescription: `${RATES.year}년 4대보험 요율과 소득세를 반영한 연봉 실수령액 계산기. 연봉과 비과세액, 부양가족 수를 넣으면 월 실수령액과 공제 내역을 확인할 수 있습니다.`,
+    metaDescription: `${RATES.year}년·${R27.year}년 4대보험 요율과 소득세를 반영한 연봉 실수령액 계산기. 연봉과 비과세액, 부양가족 수를 넣으면 월 실수령액과 공제 내역을 확인할 수 있습니다.`,
     intro:
       "세전 연봉을 입력하면 국민연금, 건강보험, 장기요양보험, 고용보험과 소득세·지방소득세를 뺀 월 실수령액을 보여줍니다. 연봉 협상이나 이직 전에 실제로 손에 쥐는 금액을 가늠할 때 쓰세요.",
     howTo: [
       {
         heading: "계산 방식",
-        body: `월 급여에서 비과세액(식대는 월 ${n(RATES.incomeTax.mealTaxFreeLimit)}원까지 비과세)을 뺀 금액을 기준으로 4대보험료를 계산합니다. 국민연금은 근로자 부담 ${(RATES.pension.rate * 100).toFixed(2)}%이며 기준소득월액 상한 ${n(RATES.pension.maxBase)}원, 하한 ${n(RATES.pension.minBase)}원이 적용됩니다. 건강보험은 ${(RATES.health.rate * 100).toFixed(3)}%, 장기요양보험은 건강보험료의 ${(RATES.longTermCare.rateOfHealth * 100).toFixed(2)}%, 고용보험은 ${(RATES.employment.rate * 100).toFixed(1)}%입니다.`,
+        body: `월 급여에서 비과세액(식대는 월 ${n(RATES.incomeTax.mealTaxFreeLimit)}원까지 비과세)을 뺀 금액을 기준으로 4대보험료를 계산합니다. 국민연금은 근로자 부담 ${(RATES.pension.rate * 100).toFixed(2)}%이며 기준소득월액 상한 ${n(RATES.pension.maxBase)}원, 하한 ${n(RATES.pension.minBase)}원이 적용됩니다. 건강보험은 ${(RATES.health.rate * 100).toFixed(3)}%, 장기요양보험은 건강보험료의 ${(RATES.longTermCare.rateOfHealth * 100).toFixed(2)}%, 고용보험은 ${(RATES.employment.rate * 100).toFixed(1)}%입니다(${RATES.year}년). ${R27.year}년을 고르면 국민연금 ${(R27.pension.rate * 100).toFixed(2)}%, 장기요양보험은 건강보험료의 ${(R27.longTermCare.rateOfHealth * 100).toFixed(2)}%로 계산하고 나머지는 같습니다.`,
       },
       {
         heading: "소득세는 어떻게 추정하나요",
@@ -82,13 +83,13 @@ export const tools: Tool[] = [
     category: "급여·근로",
     title: "4대보험 계산기",
     short: "월 급여로 국민연금·건강·고용·산재보험의 근로자 부담분과 회사 부담분을 계산합니다.",
-    metaDescription: `${RATES.year}년 요율로 계산하는 4대보험 계산기. 월 급여와 비과세액, 회사 규모, 업종을 넣으면 국민연금·건강보험·장기요양·고용보험·산재보험의 근로자 부담분과 회사 부담분, 회사가 쓰는 한 달 인건비를 보여 줍니다.`,
+    metaDescription: `${RATES.year}년·${R27.year}년 요율로 계산하는 4대보험 계산기. 월 급여와 비과세액, 회사 규모, 업종을 넣으면 국민연금·건강보험·장기요양·고용보험·산재보험의 근로자 부담분과 회사 부담분, 회사가 쓰는 한 달 인건비를 보여 줍니다.`,
     intro:
       "월 급여를 넣으면 국민연금, 건강보험, 장기요양보험, 고용보험, 산재보험을 근로자가 얼마, 회사가 얼마 내는지 한 표로 보여 줍니다. 급여명세서의 공제액을 확인하거나, 직원을 뽑을 때 월급 말고 회사가 더 내는 돈을 가늠할 때 쓰세요.",
     howTo: [
       {
         heading: "계산 방식",
-        body: `보험료는 월 급여에서 식대 같은 비과세액을 뺀 보수를 기준으로 매깁니다. 국민연금은 기준소득월액(하한 ${n(RATES.pension.minBase)}원, 상한 ${n(RATES.pension.maxBase)}원, 천 원 미만 버림)에 근로자와 회사가 각각 ${(RATES.pension.rate * 100).toFixed(2)}%를 냅니다. 건강보험은 각각 ${(RATES.health.rate * 100).toFixed(3)}%, 장기요양보험은 건강보험료의 ${(RATES.longTermCare.rateOfHealth * 100).toFixed(2)}%, 고용보험 실업급여분은 각각 ${(RATES.employment.rate * 100).toFixed(1)}%입니다. 고용안정·직업능력개발사업 보험료(0.25~0.85%), 산재보험료(업종별), 임금채권부담금(1,000분의 0.6), 석면피해구제분담금(1,000분의 0.06)은 회사만 냅니다. 항목마다 10원 미만은 버립니다.`,
+        body: `보험료는 월 급여에서 식대 같은 비과세액을 뺀 보수를 기준으로 매깁니다. 국민연금은 기준소득월액(하한 ${n(RATES.pension.minBase)}원, 상한 ${n(RATES.pension.maxBase)}원, 천 원 미만 버림)에 근로자와 회사가 각각 ${(RATES.pension.rate * 100).toFixed(2)}%를 냅니다. 건강보험은 각각 ${(RATES.health.rate * 100).toFixed(3)}%, 장기요양보험은 건강보험료의 ${(RATES.longTermCare.rateOfHealth * 100).toFixed(2)}%, 고용보험 실업급여분은 각각 ${(RATES.employment.rate * 100).toFixed(1)}%입니다(${RATES.year}년). ${R27.year}년을 고르면 국민연금은 각각 ${(R27.pension.rate * 100).toFixed(2)}%, 장기요양보험은 건강보험료의 ${(R27.longTermCare.rateOfHealth * 100).toFixed(2)}%로 계산합니다. 고용안정·직업능력개발사업 보험료(0.25~0.85%), 산재보험료(업종별), 임금채권부담금(1,000분의 0.6), 석면피해구제분담금(1,000분의 0.06)은 회사만 냅니다. 항목마다 10원 미만은 버립니다.`,
       },
       {
         heading: "회사 규모와 업종 고르는 법",
@@ -245,8 +246,8 @@ export const tools: Tool[] = [
     category: "급여·근로",
     title: "주휴수당 계산기",
     short: "시급과 근무 시간으로 주휴수당과 주급, 월급 환산액을 계산합니다.",
-    metaDescription: `${RATES.year}년 최저시급 ${n(RATES.minimumWage)}원 기준 주휴수당 계산기. 시급과 하루 근무 시간, 주 근무 일수로 주휴수당과 주급, 월 환산 급여를 확인하세요.`,
-    intro: `시급과 근무 시간을 넣으면 주휴수당과 주휴수당을 포함한 주급, 월 환산 급여를 계산합니다. 기본값은 ${RATES.year}년 최저시급 ${n(RATES.minimumWage)}원입니다.`,
+    metaDescription: `${R27.year}년 최저시급 ${n(R27.minimumWage)}원(${RATES.year}년 ${n(RATES.minimumWage)}원) 기준 주휴수당 계산기. 시급과 하루 근무 시간, 주 근무 일수로 주휴수당과 주급, 월 환산 급여를 확인하세요.`,
+    intro: `시급과 근무 시간을 넣으면 주휴수당과 주휴수당을 포함한 주급, 월 환산 급여를 계산합니다. 기본값은 ${R27.year}년 최저시급 ${n(R27.minimumWage)}원이고, 적용 연도를 ${RATES.year}년으로 바꾸면 ${n(RATES.minimumWage)}원이 됩니다.`,
     howTo: [
       {
         heading: "주휴수당이란",
@@ -842,7 +843,7 @@ export const tools: Tool[] = [
     category: "급여·근로",
     title: "시급·월급·연봉 변환기",
     short: "시급, 월급, 연봉 중 하나를 넣으면 나머지를 주휴수당 포함 기준으로 환산합니다.",
-    metaDescription: `시급, 월급, 연봉을 서로 환산하는 계산기. 주 소정근로시간에 맞춰 주휴시간을 포함한 월 환산 시간(주 40시간 209시간)으로 계산하고 ${RATES.year}년 최저시급과 비교합니다.`,
+    metaDescription: `시급, 월급, 연봉을 서로 환산하는 계산기. 주 소정근로시간에 맞춰 주휴시간을 포함한 월 환산 시간(주 40시간 209시간)으로 계산하고 ${R27.year}년·${RATES.year}년 최저시급과 비교합니다.`,
     intro:
       "채용 공고마다 시급, 월급, 연봉으로 표기가 달라 비교하기 어려울 때 쓰는 변환기입니다. 하나를 넣으면 나머지를 주휴수당이 포함된 기준으로 바로 환산하고, 최저시급보다 낮은지도 알려줍니다.",
     howTo: [

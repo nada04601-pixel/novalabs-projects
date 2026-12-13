@@ -1,4 +1,5 @@
-import { RATES as R } from "@/data/rates/2026";
+import { RATES as RATES_2026 } from "@/data/rates/2026";
+import type { Rates } from "@/data/rates/byYear";
 
 // 4대보험 계산기: 근로자 부담분과 회사(사업주) 부담분을 함께 계산합니다.
 // 근로자 부담 요율과 계산 순서는 연봉 실수령액 계산기(netSalary.ts)와 같습니다.
@@ -69,7 +70,7 @@ export const floor10 = (v: number) => Math.floor(Math.round(v * 100) / 1000) * 1
 
 export const stabilityRate = (key: StabilityKey) => STABILITY_RATES.find((s) => s.key === key)?.rate ?? STABILITY_RATES[0].rate;
 
-export function calcSocialInsurance(input: SocialInsuranceInput): SocialInsuranceResult {
+export function calcSocialInsurance(input: SocialInsuranceInput, R: Rates = RATES_2026): SocialInsuranceResult {
   const pay = Math.max(0, input.monthlyPay);
   const nonTax = Math.min(Math.max(0, input.monthlyNonTaxable), pay);
   const base = pay - nonTax;

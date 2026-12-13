@@ -1,4 +1,5 @@
-import { RATES as R } from "@/data/rates/2026";
+import { RATES as RATES_2026 } from "@/data/rates/2026";
+import type { Rates } from "@/data/rates/byYear";
 
 export type NetSalaryInput = {
   annualSalary: number; // 세전 연봉(원)
@@ -33,7 +34,7 @@ function earnedIncomeDeduction(g: number) {
   return Math.min(d, 20_000_000);
 }
 
-function progressiveTax(base: number) {
+function progressiveTax(R: Rates, base: number) {
   let tax = 0;
   let prev = 0;
   for (const b of R.incomeTax.brackets) {
@@ -61,7 +62,7 @@ function childCredit(n: number) {
   return 550_000 + (n - 2) * 400_000;
 }
 
-export function calcNetSalary(input: NetSalaryInput): NetSalaryResult {
+export function calcNetSalary(input: NetSalaryInput, R: Rates = RATES_2026): NetSalaryResult {
   const annual = Math.max(0, input.annualSalary);
   const monthlyGross = annual / 12;
   const nonTax = Math.min(Math.max(0, input.monthlyNonTaxable), monthlyGross);
@@ -82,7 +83,7 @@ export function calcNetSalary(input: NetSalaryInput): NetSalaryResult {
     pension * 12 +
     (health + longTermCare + employment) * 12;
   const taxBase = Math.max(0, incomeAmount - deductions);
-  const calculated = progressiveTax(taxBase);
+  const calculated = progressiveTax(R, taxBase);
   const determined = Math.max(0, calculated - earnedTaxCredit(calculated, gross) - childCredit(input.children));
   const incomeTax = floor10(determined / 12);
   const localTax = floor10(incomeTax * R.localTaxRate);

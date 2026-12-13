@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { DIGITAL_CATEGORIES, getTool, isHiddenTool, tools } from "@/data/tools";
 import { RATES } from "@/data/rates/2026";
+import { RATES_2027 } from "@/data/rates/2027";
+import { YEAR_SELECT_TOOLS } from "@/data/rates/byYear";
 import { toolExtras } from "@/data/extras";
 import { ContentSections, SourceList } from "@/components/ContentSections";
 import Link from "next/link";
@@ -201,6 +203,10 @@ export default async function ToolPage({ params }: Props) {
         <p className="note">{tool.note}</p>
       ) : DIGITAL_CATEGORIES.includes(tool.category) ? (
         <p className="note">모든 처리는 이 브라우저 안에서 이루어지며, 입력한 내용과 파일은 서버로 전송하거나 저장하지 않습니다.</p>
+      ) : YEAR_SELECT_TOOLS.includes(tool.slug) ? (
+        <p className="note">
+          적용 기준: 위 &ldquo;적용 연도&rdquo;에서 고른 해의 요율(2027년 값 확인 {RATES_2027.checkedAt}, 소득세는 2026년 세법 기준). 참고용 추정치이며 실제 금액은 회사, 금융회사, 관계 기관의 안내를 따릅니다.
+        </p>
       ) : (
         <p className="note">
           적용 기준: {RATES.year}년 요율(확인 {RATES.checkedAt}). 참고용 추정치이며 실제 금액은 회사, 금융회사, 관계 기관의 안내를 따릅니다.
