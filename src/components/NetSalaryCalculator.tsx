@@ -2,8 +2,11 @@
 import { useMemo, useState } from "react";
 import { calcNetSalary } from "@/lib/calculators/netSalary";
 import { num, won } from "@/lib/format";
+import { DEFAULT_RATE_YEAR, RATES_BY_YEAR, type RateYear } from "@/data/rates/byYear";
+import RateYearSelect from "@/components/RateYearSelect";
 
 export default function NetSalaryCalculator() {
+  const [year, setYear] = useState<RateYear>(DEFAULT_RATE_YEAR);
   const [salaryMan, setSalaryMan] = useState("5000");
   const [nonTax, setNonTax] = useState("200000");
   const [dependents, setDependents] = useState("1");
@@ -16,8 +19,8 @@ export default function NetSalaryCalculator() {
         monthlyNonTaxable: num(nonTax),
         dependents: Math.min(Math.max(num(dependents), 1), 11),
         children: Math.min(num(children), 10),
-      }),
-    [salaryMan, nonTax, dependents, children]
+      }, RATES_BY_YEAR[year]),
+    [salaryMan, nonTax, dependents, children, year]
   );
 
   const rows: [string, number][] = [
@@ -32,6 +35,7 @@ export default function NetSalaryCalculator() {
   return (
     <div className="calc">
       <div className="fields">
+        <RateYearSelect value={year} onChange={setYear} />
         <label>세전 연봉 (만원)
           <input inputMode="numeric" value={salaryMan} onChange={(e) => setSalaryMan(e.target.value)} />
         </label>

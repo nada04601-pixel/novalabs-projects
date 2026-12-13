@@ -2,11 +2,14 @@
 import { useState } from "react";
 import { calcSocialInsurance, INDUSTRIAL_RATES, STABILITY_RATES, type StabilityKey } from "@/lib/calculators/socialInsurance";
 import { num, won } from "@/lib/format";
-import { RATES } from "@/data/rates/2026";
+import { DEFAULT_RATE_YEAR, RATES_BY_YEAR, type RateYear } from "@/data/rates/byYear";
+import RateYearSelect from "@/components/RateYearSelect";
 
 const CUSTOM = "custom";
 
 export default function SocialInsuranceCalculator() {
+  const [year, setYear] = useState<RateYear>(DEFAULT_RATE_YEAR);
+  const RATES = RATES_BY_YEAR[year];
   const [pay, setPay] = useState("3200000");
   const [nonTax, setNonTax] = useState("200000");
   const [stability, setStability] = useState<StabilityKey>("under150");
@@ -23,11 +26,12 @@ export default function SocialInsuranceCalculator() {
     industrialPermille: Math.min(permille, 200),
     over60,
     hiredAfter65: after65,
-  });
+  }, RATES);
 
   return (
     <div className="calc">
       <div className="fields">
+        <RateYearSelect value={year} onChange={setYear} />
         <label>월 급여 (세전)
           <input inputMode="numeric" value={pay} onChange={(e) => setPay(e.target.value)} />
         </label>

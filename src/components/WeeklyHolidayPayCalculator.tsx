@@ -1,11 +1,19 @@
 "use client";
 import { useMemo, useState } from "react";
 import { calcWeeklyHolidayPay } from "@/lib/calculators/weeklyHolidayPay";
-import { RATES } from "@/data/rates/2026";
+import { DEFAULT_RATE_YEAR, RATES_BY_YEAR, type RateYear } from "@/data/rates/byYear";
+import RateYearSelect from "@/components/RateYearSelect";
 import { num, won } from "@/lib/format";
 
 export default function WeeklyHolidayPayCalculator() {
+  const [year, setYear] = useState<RateYear>(DEFAULT_RATE_YEAR);
+  const RATES = RATES_BY_YEAR[year];
   const [wage, setWage] = useState(String(RATES.minimumWage));
+  const changeYear = (y: RateYear) => {
+    // 시급 칸이 그 해 최저시급 그대로면 새 연도의 최저시급으로 바꿔 줍니다.
+    if (num(wage) === RATES.minimumWage) setWage(String(RATES_BY_YEAR[y].minimumWage));
+    setYear(y);
+  };
   const [hours, setHours] = useState("8");
   const [days, setDays] = useState("5");
 
@@ -19,6 +27,7 @@ export default function WeeklyHolidayPayCalculator() {
   return (
     <div className="calc">
       <div className="fields">
+        <RateYearSelect value={year} onChange={changeYear} />
         <label>시급 (원)
           <input inputMode="numeric" value={wage} onChange={(e) => setWage(e.target.value)} />
         </label>
