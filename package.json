@@ -5,7 +5,7 @@
   "scripts": {
     "predev": "node scripts/copy-models.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/copy-models.mjs",
+    "prebuild": "node scripts/copy-models.mjs && node scripts/page-dates.mjs",
     "build": "next build",
     "start": "next start",
     "test": "vitest run"
